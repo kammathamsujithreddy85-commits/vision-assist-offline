@@ -1,0 +1,25 @@
+{
+  "name": "vision-assist-offline",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@capacitor-mlkit/text-recognition": "^8.2.2",
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/cli": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "onnxruntime-web": "^1.31.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

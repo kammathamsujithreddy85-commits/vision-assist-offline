@@ -1,0 +1,22 @@
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+include ':app'
+
+apply from: 'capacitor.settings.gradle'
+
+// Redirect Maven Central to Google's official Maven Central mirror when direct access is blocked (HTTP 403)
+gradle.allprojects { proj ->
+    def redirectMavenCentral = { repos ->
+        repos.all { repo ->
+            if (repo.hasProperty('url') && repo.url != null) {
+                def url = repo.url.toString()
+                if (url.startsWith('https://repo.maven.apache.org/maven2') || url.startsWith('https://repo1.maven.org/maven2')) {
+                    repo.url = proj.uri('https://maven-central.storage-download.googleapis.com/maven2/')
+                }
+            }
+        }
+    }
+    redirectMavenCentral(proj.buildscript.repositories)
+    redirectMavenCentral(proj.repositories)
+}

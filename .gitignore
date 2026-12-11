@@ -1,0 +1,20 @@
+# Python virtual environment & weights
+.venv/
+venv/
+__pycache__/
+*.pt
+
+# Node dependencies
+node_modules/
+
+# Android Studio build caches & compiled APKs
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
